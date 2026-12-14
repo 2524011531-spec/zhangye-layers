@@ -1,0 +1,316 @@
+{
+  "assets": [
+    {
+      "file": "sil_dafo.png",
+      "size": [
+        1926,
+        1926
+      ],
+      "bytes": 1771375
+    },
+    {
+      "file": "poster_dafo.png",
+      "size": [
+        1950,
+        1950
+      ],
+      "bytes": 1552709
+    },
+    {
+      "file": "sil_pingshanhu.png",
+      "size": [
+        1796,
+        1796
+      ],
+      "bytes": 2366845
+    },
+    {
+      "file": "poster_pingshanhu.png",
+      "size": [
+        2082,
+        2082
+      ],
+      "bytes": 4330539
+    },
+    {
+      "file": "sil_danxia.png",
+      "size": [
+        2050,
+        2050
+      ],
+      "bytes": 2614905
+    },
+    {
+      "file": "tex_ink_reveal.png",
+      "size": [
+        2048,
+        1868
+      ],
+      "bytes": 8702193
+    },
+    {
+      "file": "tex_passport_paper.png",
+      "size": [
+        2048,
+        1868
+      ],
+      "bytes": 5192331
+    },
+    {
+      "file": "food_sticker_sheet.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 5499625
+    },
+    {
+      "file": "sticker_noodles.png",
+      "size": [
+        936,
+        936
+      ],
+      "bytes": 1256216
+    },
+    {
+      "file": "sticker_baozi.png",
+      "size": [
+        932,
+        932
+      ],
+      "bytes": 1461743
+    },
+    {
+      "file": "sticker_tea.png",
+      "size": [
+        938,
+        938
+      ],
+      "bytes": 1443672
+    },
+    {
+      "file": "sticker_pastry.png",
+      "size": [
+        926,
+        926
+      ],
+      "bytes": 1235214
+    },
+    {
+      "file": "sil_binggou.png",
+      "size": [
+        1134,
+        1134
+      ],
+      "bytes": 682190
+    },
+    {
+      "file": "sil_interstellar.png",
+      "size": [
+        1125,
+        1125
+      ],
+      "bytes": 963543
+    },
+    {
+      "file": "sil_bars.png",
+      "size": [
+        1134,
+        1134
+      ],
+      "bytes": 832653
+    },
+    {
+      "file": "sil_shandan.png",
+      "size": [
+        1155,
+        1155
+      ],
+      "bytes": 781917
+    },
+    {
+      "file": "sil_yanzhi.png",
+      "size": [
+        1212,
+        1212
+      ],
+      "bytes": 535860
+    },
+    {
+      "file": "sil_heihe.png",
+      "size": [
+        1143,
+        1143
+      ],
+      "bytes": 853112
+    },
+    {
+      "file": "sil_mati.png",
+      "size": [
+        1137,
+        1137
+      ],
+      "bytes": 878661
+    },
+    {
+      "file": "sil_heishuiguo.png",
+      "size": [
+        1197,
+        1197
+      ],
+      "bytes": 429195
+    },
+    {
+      "file": "sil_zhenyuan.png",
+      "size": [
+        1062,
+        1062
+      ],
+      "bytes": 827691
+    },
+    {
+      "file": "sil_shanxi.png",
+      "size": [
+        1221,
+        1221
+      ],
+      "bytes": 1023728
+    },
+    {
+      "file": "sil_luotuo.png",
+      "size": [
+        1239,
+        1239
+      ],
+      "bytes": 799198
+    },
+    {
+      "file": "sil_biandu.png",
+      "size": [
+        1161,
+        1161
+      ],
+      "bytes": 1152848
+    },
+    {
+      "file": "sil_wenshushan.png",
+      "size": [
+        1221,
+        1221
+      ],
+      "bytes": 1208159
+    },
+    {
+      "file": "sil_wulan.png",
+      "size": [
+        1227,
+        1227
+      ],
+      "bytes": 1202862
+    },
+    {
+      "file": "sil_xilu.png",
+      "size": [
+        1224,
+        1224
+      ],
+      "bytes": 726640
+    },
+    {
+      "file": "sil_yugur.png",
+      "size": [
+        1227,
+        1227
+      ],
+      "bytes": 579916
+    },
+    {
+      "file": "sil_craft.png",
+      "size": [
+        1032,
+        1032
+      ],
+      "bytes": 905220
+    },
+    {
+      "file": "sil_noodle.png",
+      "size": [
+        1044,
+        1044
+      ],
+      "bytes": 815608
+    },
+    {
+      "file": "sil_ganzhou.png",
+      "size": [
+        1041,
+        1041
+      ],
+      "bytes": 875716
+    },
+    {
+      "file": "sil_wetland.png",
+      "size": [
+        1050,
+        1050
+      ],
+      "bytes": 810302
+    },
+    {
+      "file": "sil_danxiakou.png",
+      "size": [
+        1116,
+        1116
+      ],
+      "bytes": 1049842
+    },
+    {
+      "file": "sil_desert.png",
+      "size": [
+        1116,
+        1116
+      ],
+      "bytes": 695331
+    },
+    {
+      "file": "sil_lushuiwan.png",
+      "size": [
+        1125,
+        1125
+      ],
+      "bytes": 671385
+    },
+    {
+      "file": "sil_distillery.png",
+      "size": [
+        1113,
+        1113
+      ],
+      "bytes": 857911
+    },
+    {
+      "file": "sil_oldtown.png",
+      "size": [
+        1149,
+        1149
+      ],
+      "bytes": 883344
+    },
+    {
+      "file": "sil_citywalk.png",
+      "size": [
+        1149,
+        1149
+      ],
+      "bytes": 1062838
+    },
+    {
+      "file": "sil_shenlu.png",
+      "size": [
+        1161,
+        1161
+      ],
+      "bytes": 1026967
+    }
+  ]
+}
