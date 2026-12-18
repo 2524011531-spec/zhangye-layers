@@ -13720,7 +13720,7 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
   }
 
   // ================= 启动 =================
-  window.addEventListener('load', () => {
+  const boot = () => {
     buildNavs(); buildSlices(); buildTimeAxis(); buildTopics(); buildHeroes(); buildSignPick(); renderDecodesBox(); renderSeals(); renderTodayCard();
     document.querySelector('.slice')?.classList.add('on');
     document.querySelectorAll('.lang-toggle button').forEach(s => s.onclick = () => setLang(s.dataset.lang));
@@ -13796,7 +13796,8 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
       const ni = Math.max(0, Math.min(SLICES.length - 1, cur + (down ? 1 : -1)));
       if(ni !== cur) scrollSlice(ni);
     });
-  });
+  };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 (() => {
   const NOTE_DEFS = [
     { key: 'noteGeo', label: 'ng' },
