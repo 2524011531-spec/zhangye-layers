@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#efe3c8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%238c3420'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38' font-family='serif' fill='%23f3e2c2'%3E%E5%BC%A0%3C/text%3E%3C/svg%3E">
-<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
 <title>Zhangye Layers · Time Slice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -679,7 +678,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 
 </style>
-<link rel="preload" as="image" href="assets/danxia-hero.jpg">
+<link rel="preload" as="image" href="assets/danxia-hero.webp">
 <style>
   :root{
     --display:'Cormorant Garamond',Georgia,'Times New Roman',serif;
@@ -720,7 +719,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   #splash{background:linear-gradient(180deg,#170e0a,#2a150c 55%,#1a0e08);align-items:center;justify-content:center;text-align:center;overflow:hidden}
   /* 实景底图：丹霞航拍 + Ken Burns 缓推（黎明前压暗，山只露轮廓） */
   .splash-photo{position:absolute;inset:-4%;z-index:0;pointer-events:none;opacity:.72;
-    background:url('assets/danxia-hero.jpg') center 40%/cover no-repeat;
+    background:url('assets/danxia-hero.webp') center 40%/cover no-repeat;
     filter:saturate(1.1) contrast(1.06) brightness(.8);
     animation:kenburns 30s var(--ease) infinite alternate;will-change:transform}
   @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.14) translateY(-2%)}}
@@ -1074,7 +1073,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .cor-city{color:rgba(238,224,196,.88)!important;font-size:9px!important;text-shadow:0 1px 4px rgba(0,0,0,.9)!important}
   /* 实体地图质感：岩纹纸面叠层 + 内晕影 + 金线图框测绘角标 */
   .mapbox::before{content:'';position:absolute;inset:0;z-index:450;pointer-events:none;
-    mix-blend-mode:multiply;opacity:.1;background:url('assets/strata-texture.jpg') center/340px repeat}
+    mix-blend-mode:multiply;opacity:.1;background:url('assets/strata-texture.webp') center/340px repeat}
   .mapbox::after{content:'';position:absolute;inset:0;z-index:450;pointer-events:none;
     box-shadow:inset 0 0 46px rgba(5,8,14,.5)}
   /* 此刻层通透：减弱内晕影，让湿地/沙漠双色底更明亮 */
@@ -1097,7 +1096,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .mapbox.three-on .v3-veil{opacity:1;pointer-events:auto}
   /* 剪影显影：墨晕从点击点扩散，承接剪影到立体的转场 */
   .mapbox.revealing::after{content:'';position:absolute;left:calc(50% + var(--dx,0px));top:calc(50% + var(--dy,0px));width:340px;height:340px;margin:-170px 0 0 -170px;z-index:615;pointer-events:none;
-    background:url('assets/ui/tex_ink_reveal.png') center/contain no-repeat;opacity:0;transform:scale(.2);animation:inkReveal .82s var(--ease) forwards}
+    background:url('assets/ui/tex_ink_reveal.webp') center/contain no-repeat;opacity:0;transform:scale(.2);animation:inkReveal .82s var(--ease) forwards}
   @keyframes inkReveal{0%{opacity:0;transform:scale(.2)}38%{opacity:.78}100%{opacity:0;transform:scale(1.55)}}
   .view3d{position:absolute;left:50%;top:50%;width:min(88%,760px);height:min(74%,560px);z-index:700;display:flex;flex-direction:row;
     transform:translate(calc(-50% + var(--dx,0px)),calc(-46% + var(--dy,0px))) perspective(1000px) rotateX(14deg) scale(.76);
@@ -1604,7 +1603,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .scroll-rod::before{top:-8px}
   .scroll-rod::after{bottom:-8px}
   .scroll-paper{flex:1;position:relative;overflow:hidden;
-    background:linear-gradient(180deg,rgba(236,221,184,.72),rgba(220,199,154,.82) 55%,rgba(203,176,124,.86)),url('assets/ui/tex_passport_paper.png') center/cover;
+    background:linear-gradient(180deg,rgba(236,221,184,.72),rgba(220,199,154,.82) 55%,rgba(203,176,124,.86)),url('assets/ui/tex_passport_paper.webp') center/cover;
     box-shadow:inset 0 0 44px rgba(74,44,18,.38), inset 0 3px 9px rgba(74,44,18,.3), inset 0 -3px 9px rgba(74,44,18,.26);
     animation:scrollOpen 1.15s var(--ease) both}
   @keyframes scrollOpen{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
@@ -1613,7 +1612,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     background:repeating-linear-gradient(0deg,rgba(120,80,40,.055) 0 1px,transparent 1px 6px),
       linear-gradient(90deg,rgba(74,44,18,.34),transparent 4.5%,transparent 95.5%,rgba(74,44,18,.34))}
   .scroll-paper::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
-    background:url('assets/strata-texture.jpg') center/420px repeat;opacity:.16;mix-blend-mode:multiply}
+    background:url('assets/strata-texture.webp') center/420px repeat;opacity:.16;mix-blend-mode:multiply}
   .pass{position:relative;z-index:2;padding:24px 44px 22px 30px;text-align:center;animation:none;overflow:visible;border:none;border-radius:0;background:none;box-shadow:none;margin-top:0}
   /* 古文书双栏红线 */
   .pass::before{content:'';position:absolute;inset:7px;border:1px solid rgba(140,52,32,.42);border-radius:0;pointer-events:none}
@@ -1778,7 +1777,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .sticker-maker{margin:12px 26px 0;display:flex;align-items:center;gap:12px}
   .sticker-upload{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border:1px solid var(--cinnabar);border-radius:2px;color:#e6b9aa;font-size:11px;letter-spacing:1.2px;cursor:pointer;background:rgba(176,58,36,.08)}
   .sticker-upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-  .sticker-result{position:relative;width:78px;height:78px;flex:none;border-radius:50%;overflow:hidden;border:2px solid rgba(224,168,79,.7);background:#2a0f0a url('assets/ui/food_sticker_sheet.png') center/cover;box-shadow:0 0 14px rgba(224,168,79,.18)}
+  .sticker-result{position:relative;width:78px;height:78px;flex:none;border-radius:50%;overflow:hidden;border:2px solid rgba(224,168,79,.7);background:#2a0f0a url('assets/ui/food_sticker_sheet.webp') center/cover;box-shadow:0 0 14px rgba(224,168,79,.18)}
   .sticker-result img{width:100%;height:100%;object-fit:cover;opacity:0}
   .sticker-result.has-photo img{opacity:.92}
   .sticker-tip{font-size:9.5px;line-height:1.6;color:var(--muted)}
@@ -2075,7 +2074,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .sban{filter:sepia(.12) saturate(1.06) contrast(1.03)}
   .site-pin .ph{filter:sepia(.12) saturate(1.06) contrast(1.03)}
   .intel .ipf img{filter:sepia(.12) saturate(1.06) contrast(1.03)}
-  .passband{height:96px;margin:10px 0 2px;border-radius:6px;background:url("assets/banners/banner-danxia.jpg") center 45%/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(140,52,32,.28);filter:sepia(.12) saturate(1.06) contrast(1.03)}
+  .passband{height:96px;margin:10px 0 2px;border-radius:6px;background:url("assets/banners/banner-danxia.webp") center 45%/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(140,52,32,.28);filter:sepia(.12) saturate(1.06) contrast(1.03)}
   .fseal{position:absolute;top:44px;right:14px;z-index:2;background:#b03a24;color:#f3e2c2;border-radius:3px;
     font-family:'KaiTi','STKaiti',var(--display);font-size:10px;letter-spacing:2.5px;padding:5px 8px 4px;
     transform:rotate(-6deg);box-shadow:0 2px 6px rgba(0,0,0,.3), inset 0 0 0 1.5px rgba(243,226,194,.35);
@@ -2401,7 +2400,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   /* B3 · 纸纹外溢：strata 纸纹从图框长到整页（复用 mapbox 的成熟配方，更淡）——页面与地图同一材质 */
   .slice::after{content:'';position:absolute;inset:0;z-index:551;pointer-events:none;
     mix-blend-mode:multiply;opacity:.06;
-    background:url('assets/strata-texture.jpg') center/340px repeat,
+    background:url('assets/strata-texture.webp') center/340px repeat,
       repeating-linear-gradient(180deg,rgba(255,225,190,.02) 0 1px,transparent 1px 7px)}
   /* 地形褶皱来自真实卫星底图（Esri World Imagery），三层同底图、各时代滤镜——不再叠加假山脊 */
   .mapbox::after{content:'';position:absolute;inset:0;z-index:300;pointer-events:none;opacity:.3;
@@ -2638,7 +2637,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   /* 实景图带：故事墙页头（全出血 + 缓慢漂移） */
   .news-head{position:relative;isolation:isolate;overflow:hidden;margin:0 -20px 10px;padding:30px 20px 20px}
   .news-head::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:url('assets/danxia-ridge.jpg') center 42%/cover;opacity:.24;filter:sepia(.2) saturate(1.05);
+    background:url('assets/danxia-ridge.webp') center 42%/cover;opacity:.24;filter:sepia(.2) saturate(1.05);
     animation:drift 40s ease-in-out infinite alternate;will-change:transform}
   .news-head::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
     background:linear-gradient(180deg,rgba(6,8,12,.4),rgba(6,8,12,.08) 45%,rgba(6,8,12,.8))}
@@ -2646,7 +2645,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   /* 我的通关文牒入口卡：实景纹理 */
   .my-pass{isolation:isolate}
   .my-pass::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:url('assets/danxia-ridge.jpg') center 48%/cover;opacity:.14;filter:sepia(.3) saturate(1.1)}
+    background:url('assets/danxia-ridge.webp') center 48%/cover;opacity:.14;filter:sepia(.3) saturate(1.1)}
 
   @media (max-width:560px){.corridor{display:none}.timeaxis{right:6px;width:46px;height:clamp(184px,30vh,224px);padding:5px 3px}.timeaxis .tp-lab{font-size:9px}.timeaxis .tp-span{font-size:6px;opacity:.7}.t-readout .tr-b{display:none}.model-pin-wrap{display:none}.site-pin .pin-label{font-size:7px;max-width:74px}}
   /* ---- P0 · 标题逐字浮现：按单词分组，换行只发生在词边界 ---- */
@@ -2668,7 +2667,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     border-radius:3px;overflow:hidden;
     box-shadow:0 6px 14px rgba(0,0,0,.4), inset 0 0 0 1px rgba(224,168,79,.32)}
   .fold-top{position:absolute;left:0;right:0;top:0;height:58%;transform:scale(1.14);will-change:transform;
-    background:url('assets/banners/banner-danxia.jpg') center 32%/cover no-repeat;
+    background:url('assets/banners/banner-danxia.webp') center 32%/cover no-repeat;
     filter:sepia(.1) saturate(1.14) contrast(1.06) brightness(.94)}
   .fold-btm{position:absolute;left:0;right:0;bottom:0;height:42%;overflow:hidden;transform:scale(1.08);will-change:transform}
   .fold-btm .fb-sky{position:absolute;inset:0;background:linear-gradient(180deg,#3a2113,#1c100a 70%,#120a06)}
@@ -2831,7 +2830,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     --danxia-dust:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='320' viewBox='0 0 480 320'%3E%3Cg fill='%23e6b24f' fill-opacity='.5'%3E%3Ccircle cx='28' cy='36' r='1.1'/%3E%3Ccircle cx='196' cy='24' r='.9'/%3E%3Ccircle cx='344' cy='52' r='1.2'/%3E%3Ccircle cx='452' cy='18' r='.8'/%3E%3Ccircle cx='94' cy='114' r='.9'/%3E%3Ccircle cx='268' cy='98' r='1.1'/%3E%3Ccircle cx='408' cy='136' r='.8'/%3E%3Ccircle cx='52' cy='204' r='1.2'/%3E%3Ccircle cx='224' cy='188' r='.9'/%3E%3Ccircle cx='376' cy='224' r='1'/%3E%3Ccircle cx='140' cy='276' r='.8'/%3E%3Ccircle cx='316' cy='298' r='1.1'/%3E%3C/g%3E%3C/svg%3E");
     color:var(--text); background:#d7c29a;
   }
-  .codex-skin .page{background:linear-gradient(180deg,rgba(239,227,200,.96),rgba(220,198,155,.96)),url('assets/ui/tex_passport_paper.png') center/cover}
+  .codex-skin .page{background:linear-gradient(180deg,rgba(239,227,200,.96),rgba(220,198,155,.96)),url('assets/ui/tex_passport_paper.webp') center/cover}
   .codex-skin .page::before{background:linear-gradient(90deg,rgba(96,60,30,.12),transparent 6%,transparent 45%,rgba(96,60,30,.16) 50%,transparent 55%,transparent 94%,rgba(96,60,30,.12))}
   .codex-skin .slice.geo{background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='360' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%239a4a2f' stroke-opacity='.3' stroke-width='2.2'%3E%3Cpath d='M0 320 C150 250 260 290 390 210 S650 150 900 90'/%3E%3Cpath d='M0 270 C170 210 280 248 420 170 S670 118 900 62'/%3E%3Cpath d='M0 220 C190 170 320 202 460 132 S710 86 900 38'/%3E%3C/g%3E%3C/svg%3E") no-repeat right -24px top 8px / 92% auto,
@@ -9302,11 +9301,11 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
   const narrativeChapter = [-1,-1,-1];
 
   const HEROES = [
-    {num:'I', img:'img/hero-marco.png', ph:'M', name:{zh:'马可·波罗',en:'Marco Polo'}, years:{zh:'1271 – 1275',en:'1271 – 1275'}, route:{zh:'威尼斯 → 甘州 → 大都',en:'Venice → Ganzhou → Khanbaliq'}, desc:{zh:'威尼斯商人，约 1275 年因道路受阻在甘州（今张掖）留居约一年，《马可·波罗行记》以专章记下这座城。',en:'The Venetian merchant who reached Ganzhou (Zhangye) around 1275 and stayed about a year — The Travels devotes a chapter to the city.'}, know:{zh:'他的游记为文艺复兴时期的欧洲描出亚洲轮廓，据说是哥伦布出航时读过的书。张掖在书中以「甘州」出现。',en:'His travelogue sketched Asia for Renaissance Europe and is said to have been read by Columbus. Zhangye appears in it as Ganzhou.'}, quote:{zh:{t:'甘州城雄壮而富庶，居民皆以商业与工艺为生。',s:'《马可·波罗行记》意译'},en:{t:'A city of great splendor; the people live by trade and craft.',s:'The Travels of Marco Polo · paraphrase'}}},
-    {num:'II', img:'img/hero-xuanzang.png', ph:'X', name:{zh:'玄奘',en:'Xuanzang'}, years:{zh:'629 – 645',en:'629 – 645'}, route:{zh:'长安 → 河西走廊 → 天竺',en:'Chang\'an → Hexi Corridor → India'}, desc:{zh:'唐代高僧，贞观三年（629）西行，途经河西走廊与甘州一带，归国后写下《大唐西域记》。',en:'The Tang monk who set out in 629, crossed the Hexi corridor, and later wrote Record of the Western Regions.'}, know:{zh:'他带回 657 部佛经。《西游记》里唐僧的历史原型就是他；美猴王另有来源，学界至今没有定论。',en:'He brought back 657 sutras. He is the historical Tangseng — but the Monkey King has separate, still-debated origins.'}, quote:{zh:{t:'不至天竺，终不东归一步。',s:'《大慈恩寺三藏法师传》意译'},en:{t:'I will not take one step back east until I have reached India.',s:'Biography of the Tang Master · paraphrase'}}},
-    {num:'III', img:'img/hero-zhangqian.png', ph:'Z', name:{zh:'张骞',en:'Zhang Qian'}, years:{zh:'前138 – 前126',en:'138 – 126 BC'}, route:{zh:'长安 → 西域 → 长安',en:'Chang\'an → Western Regions → Chang\'an'}, desc:{zh:'汉代使者，两次出使西域，为后来丝绸之路的形成打通道路。',en:'The Han envoy whose two missions opened the way for the Silk Road.'}, know:{zh:'第一次出使历时十三年，途中两度被匈奴扣留。张掖郡在公元前 111 年前后设置，因此更准确地说，他走过的是后世张掖一带。',en:'His first mission lasted thirteen years, with two periods of Xiongnu captivity. Zhangye commandery was established around 111 BC — he crossed the region that would later bear that name.'}, quote:{zh:{t:'西北国始通于汉，张骞凿空之功也。',s:'《史记·大宛列传》意译'},en:{t:'The states of the northwest first opened to Han — the work Zhang Qian began.',s:'Records of the Grand Historian · paraphrase'}}},
+    {num:'I', img:'img/hero-marco.webp', ph:'M', name:{zh:'马可·波罗',en:'Marco Polo'}, years:{zh:'1271 – 1275',en:'1271 – 1275'}, route:{zh:'威尼斯 → 甘州 → 大都',en:'Venice → Ganzhou → Khanbaliq'}, desc:{zh:'威尼斯商人，约 1275 年因道路受阻在甘州（今张掖）留居约一年，《马可·波罗行记》以专章记下这座城。',en:'The Venetian merchant who reached Ganzhou (Zhangye) around 1275 and stayed about a year — The Travels devotes a chapter to the city.'}, know:{zh:'他的游记为文艺复兴时期的欧洲描出亚洲轮廓，据说是哥伦布出航时读过的书。张掖在书中以「甘州」出现。',en:'His travelogue sketched Asia for Renaissance Europe and is said to have been read by Columbus. Zhangye appears in it as Ganzhou.'}, quote:{zh:{t:'甘州城雄壮而富庶，居民皆以商业与工艺为生。',s:'《马可·波罗行记》意译'},en:{t:'A city of great splendor; the people live by trade and craft.',s:'The Travels of Marco Polo · paraphrase'}}},
+    {num:'II', img:'img/hero-xuanzang.webp', ph:'X', name:{zh:'玄奘',en:'Xuanzang'}, years:{zh:'629 – 645',en:'629 – 645'}, route:{zh:'长安 → 河西走廊 → 天竺',en:'Chang\'an → Hexi Corridor → India'}, desc:{zh:'唐代高僧，贞观三年（629）西行，途经河西走廊与甘州一带，归国后写下《大唐西域记》。',en:'The Tang monk who set out in 629, crossed the Hexi corridor, and later wrote Record of the Western Regions.'}, know:{zh:'他带回 657 部佛经。《西游记》里唐僧的历史原型就是他；美猴王另有来源，学界至今没有定论。',en:'He brought back 657 sutras. He is the historical Tangseng — but the Monkey King has separate, still-debated origins.'}, quote:{zh:{t:'不至天竺，终不东归一步。',s:'《大慈恩寺三藏法师传》意译'},en:{t:'I will not take one step back east until I have reached India.',s:'Biography of the Tang Master · paraphrase'}}},
+    {num:'III', img:'img/hero-zhangqian.webp', ph:'Z', name:{zh:'张骞',en:'Zhang Qian'}, years:{zh:'前138 – 前126',en:'138 – 126 BC'}, route:{zh:'长安 → 西域 → 长安',en:'Chang\'an → Western Regions → Chang\'an'}, desc:{zh:'汉代使者，两次出使西域，为后来丝绸之路的形成打通道路。',en:'The Han envoy whose two missions opened the way for the Silk Road.'}, know:{zh:'第一次出使历时十三年，途中两度被匈奴扣留。张掖郡在公元前 111 年前后设置，因此更准确地说，他走过的是后世张掖一带。',en:'His first mission lasted thirteen years, with two periods of Xiongnu captivity. Zhangye commandery was established around 111 BC — he crossed the region that would later bear that name.'}, quote:{zh:{t:'西北国始通于汉，张骞凿空之功也。',s:'《史记·大宛列传》意译'},en:{t:'The states of the northwest first opened to Han — the work Zhang Qian began.',s:'Records of the Grand Historian · paraphrase'}}},
     // P2-V2 · 隐藏卡：读完「可见性差距」三行步进后解锁——新闻内容本身成为可收集资产
-    {num:'✦', hidden:true, img:'img/hero-you.png', ph:'G', name:{zh:'留下来的写作者',en:'The Writer Who Stayed'}, years:{zh:'此刻',en:'Now'}, route:{zh:'可见性差距 → 你的通关文牒',en:'The visibility gap → your passport'}, desc:{zh:'读到这里的人才会看见——这张卡，是文牒替你留的位置。',en:'Only readers who reach this far will see it — this card is the place your passport kept for you.'}, know:{zh:'在英文世界的河西走廊叙事里，张掖常只剩碎片。你读完了这道差距，就等于把那一章重新捡起来。',en:'In English-language coverage of the Hexi Corridor, Zhangye often survives as fragments. Reading this gap to the end means picking that chapter back up.'}, quote:{zh:{t:'张掖是指南里被跳过的那一章——所以，这一行由你写。',s:'藏在本牒之内'},en:{t:'Zhangye is the chapter the guidebooks skip — which is exactly why you write this line.',s:'Hidden in this passport'}}}
+    {num:'✦', hidden:true, img:'img/hero-you.webp', ph:'G', name:{zh:'留下来的写作者',en:'The Writer Who Stayed'}, years:{zh:'此刻',en:'Now'}, route:{zh:'可见性差距 → 你的通关文牒',en:'The visibility gap → your passport'}, desc:{zh:'读到这里的人才会看见——这张卡，是文牒替你留的位置。',en:'Only readers who reach this far will see it — this card is the place your passport kept for you.'}, know:{zh:'在英文世界的河西走廊叙事里，张掖常只剩碎片。你读完了这道差距，就等于把那一章重新捡起来。',en:'In English-language coverage of the Hexi Corridor, Zhangye often survives as fragments. Reading this gap to the end means picking that chapter back up.'}, quote:{zh:{t:'张掖是指南里被跳过的那一章——所以，这一行由你写。',s:'藏在本牒之内'},en:{t:'Zhangye is the chapter the guidebooks skip — which is exactly why you write this line.',s:'Hidden in this passport'}}}
   ];
   // P2-V2 · 隐藏卡可见性：读完可见性差距板块（zy_vgap_read）后加入列表
   function visibleHeroes(){
@@ -9316,11 +9315,11 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
   }
   // 驼队都运过什么：国际读者最常好奇的丝路常识
   const FACTS = [
-    {img:'img/fact-silk.png', ph:'丝', phEn:'S', t:{zh:'丝绸',en:'Silk'}, d:{zh:'在罗马，丝绸贵到以黄金计价——它让“东方”第一次有了重量。',en:'In Rome, silk was priced against gold — the East acquired a weight in the imagination.'}},
-    {img:'img/fact-paper.png', ph:'卷', phEn:'P', t:{zh:'纸',en:'Paper'}, d:{zh:'发明于中国，沿绿洲西传撒马尔罕、巴格达，最终改写欧洲的书与知识。',en:'Invented in China, carried across oases to Samarkand and Baghdad, it reshaped how Europe made books and knowledge.'}},
-    {img:'img/fact-glass.png', ph:'璃', phEn:'G', t:{zh:'玻璃与葡萄',en:'Glass & Grapes'}, d:{zh:'反向而行——罗马玻璃东来，西域葡萄入汉，器物与味觉一起过关。',en:`Travelling the other way — Roman glass eastward, Central Asian grapes westward; objects and tastes crossed together.`}},
-    {img:'img/fact-camel.png', ph:'驼', phEn:'C', t:{zh:'驼队',en:'Camel caravans'}, d:{zh:'戈壁之舟：驼队常以二十峰结伴，穿越走廊需数十日。',en:'Ships of the Gobi: caravans often travelled in groups of twenty camels, taking weeks to cross the corridor.'}},
-    {img:'img/fact-pipa.png', ph:'乐', phEn:'M', t:{zh:'思想与音乐',en:'Ideas & music'}, d:{zh:'琵琶、乐舞、佛教图像也过关——它们不写进关防文书，却留下最深的痕迹。',en:'Pipa music, dance and Buddhist images crossed too — never stamped into a passport, yet leaving the deepest trace.'}}
+    {img:'img/fact-silk.webp', ph:'丝', phEn:'S', t:{zh:'丝绸',en:'Silk'}, d:{zh:'在罗马，丝绸贵到以黄金计价——它让“东方”第一次有了重量。',en:'In Rome, silk was priced against gold — the East acquired a weight in the imagination.'}},
+    {img:'img/fact-paper.webp', ph:'卷', phEn:'P', t:{zh:'纸',en:'Paper'}, d:{zh:'发明于中国，沿绿洲西传撒马尔罕、巴格达，最终改写欧洲的书与知识。',en:'Invented in China, carried across oases to Samarkand and Baghdad, it reshaped how Europe made books and knowledge.'}},
+    {img:'img/fact-glass.webp', ph:'璃', phEn:'G', t:{zh:'玻璃与葡萄',en:'Glass & Grapes'}, d:{zh:'反向而行——罗马玻璃东来，西域葡萄入汉，器物与味觉一起过关。',en:`Travelling the other way — Roman glass eastward, Central Asian grapes westward; objects and tastes crossed together.`}},
+    {img:'img/fact-camel.webp', ph:'驼', phEn:'C', t:{zh:'驼队',en:'Camel caravans'}, d:{zh:'戈壁之舟：驼队常以二十峰结伴，穿越走廊需数十日。',en:'Ships of the Gobi: caravans often travelled in groups of twenty camels, taking weeks to cross the corridor.'}},
+    {img:'img/fact-pipa.webp', ph:'乐', phEn:'M', t:{zh:'思想与音乐',en:'Ideas & music'}, d:{zh:'琵琶、乐舞、佛教图像也过关——它们不写进关防文书，却留下最深的痕迹。',en:'Pipa music, dance and Buddhist images crossed too — never stamped into a passport, yet leaving the deepest trace.'}}
   ];
 
   const ZY = [38.93, 100.45];
@@ -9599,16 +9598,16 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
   }
   // 生成式视觉资产：剪影 / 显影海报 / 文牒纹理 / 美食贴纸
   const UI_ASSETS = {
-    silhouettes:{danxia:'assets/ui/sil_danxia.png', binggou:'assets/ui/sil_binggou.png', pingshanhu:'assets/ui/sil_pingshanhu.png', interstellar:'assets/ui/sil_interstellar.png', bars:'assets/ui/sil_bars.png', shandan:'assets/ui/sil_shandan.png', yanzhi:'assets/ui/sil_yanzhi.png', heihe:'assets/ui/sil_heihe.png', mati:'assets/ui/sil_mati.png', heishuiguo:'assets/ui/sil_heishuiguo.png', dafo:'assets/ui/sil_dafo.png', zhenyuan:'assets/ui/sil_zhenyuan.png', shanxi:'assets/ui/sil_shanxi.png', luotuo:'assets/ui/sil_luotuo.png', biandu:'assets/ui/sil_biandu.png', wenshushan:'assets/ui/sil_wenshushan.png', wulan:'assets/ui/sil_wulan.png', xilu:'assets/ui/sil_xilu.png', yugur:'assets/ui/sil_yugur.png', oldtown:'assets/ui/sil_oldtown.png', citywalk:'assets/ui/sil_citywalk.png', craft:'assets/ui/sil_craft.png', noodle:'assets/ui/sil_noodle.png', ganzhou:'assets/ui/sil_ganzhou.png', wetland:'assets/ui/sil_wetland.png', danxiakou:'assets/ui/sil_danxiakou.png', desert:'assets/ui/sil_desert.png', lushuiwan:'assets/ui/sil_lushuiwan.png', distillery:'assets/ui/sil_distillery.png', shenlu:'assets/ui/sil_shenlu.png'},
-    posters:{dafo:'assets/ui/poster_dafo.png', pingshanhu:'assets/ui/poster_pingshanhu.png'},
-    textures:{ink:'assets/ui/tex_ink_reveal.png', passport:'assets/ui/tex_passport_paper.png'},
+    silhouettes:{danxia:'assets/ui/sil_danxia.webp', binggou:'assets/ui/sil_binggou.webp', pingshanhu:'assets/ui/sil_pingshanhu.webp', interstellar:'assets/ui/sil_interstellar.webp', bars:'assets/ui/sil_bars.webp', shandan:'assets/ui/sil_shandan.webp', yanzhi:'assets/ui/sil_yanzhi.webp', heihe:'assets/ui/sil_heihe.webp', mati:'assets/ui/sil_mati.webp', heishuiguo:'assets/ui/sil_heishuiguo.webp', dafo:'assets/ui/sil_dafo.webp', zhenyuan:'assets/ui/sil_zhenyuan.webp', shanxi:'assets/ui/sil_shanxi.webp', luotuo:'assets/ui/sil_luotuo.webp', biandu:'assets/ui/sil_biandu.webp', wenshushan:'assets/ui/sil_wenshushan.webp', wulan:'assets/ui/sil_wulan.webp', xilu:'assets/ui/sil_xilu.webp', yugur:'assets/ui/sil_yugur.webp', oldtown:'assets/ui/sil_oldtown.webp', citywalk:'assets/ui/sil_citywalk.webp', craft:'assets/ui/sil_craft.webp', noodle:'assets/ui/sil_noodle.webp', ganzhou:'assets/ui/sil_ganzhou.webp', wetland:'assets/ui/sil_wetland.webp', danxiakou:'assets/ui/sil_danxiakou.webp', desert:'assets/ui/sil_desert.webp', lushuiwan:'assets/ui/sil_lushuiwan.webp', distillery:'assets/ui/sil_distillery.webp', shenlu:'assets/ui/sil_shenlu.webp'},
+    posters:{dafo:'assets/ui/poster_dafo.webp', pingshanhu:'assets/ui/poster_pingshanhu.webp'},
+    textures:{ink:'assets/ui/tex_ink_reveal.webp', passport:'assets/ui/tex_passport_paper.webp'},
     stickers:{
-      '臊子面馆':'assets/ui/sticker_noodles.png',
-      '甘州市场':'assets/ui/sticker_baozi.png',
-      '炒炮':'assets/ui/sticker_pastry.png',
-      '九曲黄河灯阵':'assets/ui/sticker_tea.png'
+      '臊子面馆':'assets/ui/sticker_noodles.webp',
+      '甘州市场':'assets/ui/sticker_baozi.webp',
+      '炒炮':'assets/ui/sticker_pastry.webp',
+      '九曲黄河灯阵':'assets/ui/sticker_tea.webp'
     },
-    stickerSheet:'assets/ui/food_sticker_sheet.png'
+    stickerSheet:'assets/ui/food_sticker_sheet.webp'
   };
   // P0-V2 · 招牌鉴定：扫描前的二选一轻解谜（猜对盖「破译」小章，猜错不惩罚——照样收印，记一笔「初来乍到」）
   const DQUIZ = [
@@ -10050,7 +10049,7 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
   function heroVal(v){ return (v && typeof v === 'object') ? v[lang] : v; }
   function heroListData(){
     const t = I18N[lang], list = visibleHeroes().slice();
-    list.push({num:'IV', you:true, img:'img/hero-you.png', ph:'Y', years:String(new Date().getFullYear()),
+    list.push({num:'IV', you:true, img:'img/hero-you.webp', ph:'Y', years:String(new Date().getFullYear()),
       name:t.youName, route:t.youRoute, desc:t.youDesc, know:null, quote:null});
     return list;
   }
@@ -10691,24 +10690,24 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
     '1-6':'assets/sites/site-canyon.jpg','1-7':'assets/sites/site-grotto.jpg','1-8':'assets/sites/site-street.jpg',
     '1-9':'assets/sites/site-ruins.jpg','1-10':'assets/generated_illustrations/ref_shandan.jpg',
     '2-6':'assets/sites/site-colorful.jpg','2-7':'assets/generated_illustrations/ref_heihe.jpg','2-8':'assets/sites/site-street.jpg',
-    '2-9':'assets/ui/illustrations/museum_3x2.png',
-    '2-10':'assets/ui/illustrations/wanshou_3x2.png',
-    '2-11':'assets/ui/illustrations/mingqing_3x2.png',
-    '2-12':'assets/ui/illustrations/ganzhoualley_3x2.png',
-    '2-13':'assets/ui/illustrations/xilai_3x2.png',
+    '2-9':'assets/ui/illustrations/museum_3x2.webp',
+    '2-10':'assets/ui/illustrations/wanshou_3x2.webp',
+    '2-11':'assets/ui/illustrations/mingqing_3x2.webp',
+    '2-12':'assets/ui/illustrations/ganzhoualley_3x2.webp',
+    '2-13':'assets/ui/illustrations/xilai_3x2.webp',
   };
   SITE_IMG['3d-shenlu'] = SITE_IMG['0-5'];
   const NOW_ICONS = {
-    '2-3':'assets/ui/illustrations/ganzhou_3x2.png',
-    '2-4':'assets/ui/illustrations/wetland_3x2.png',
-    '2-5':'assets/ui/illustrations/danxiakou_3x2.png',
-    '2-6':'assets/ui/illustrations/desert_3x2.png',
-    '2-7':'assets/ui/illustrations/lushuiwan_3x2.png',
-    '2-9':'assets/ui/illustrations/museum_3x2.png',
-    '2-10':'assets/ui/illustrations/wanshou_3x2.png',
-    '2-11':'assets/ui/illustrations/mingqing_3x2.png',
-    '2-12':'assets/ui/illustrations/ganzhoualley_3x2.png',
-    '2-13':'assets/ui/illustrations/xilai_3x2.png'
+    '2-3':'assets/ui/illustrations/ganzhou_3x2.webp',
+    '2-4':'assets/ui/illustrations/wetland_3x2.webp',
+    '2-5':'assets/ui/illustrations/danxiakou_3x2.webp',
+    '2-6':'assets/ui/illustrations/desert_3x2.webp',
+    '2-7':'assets/ui/illustrations/lushuiwan_3x2.webp',
+    '2-9':'assets/ui/illustrations/museum_3x2.webp',
+    '2-10':'assets/ui/illustrations/wanshou_3x2.webp',
+    '2-11':'assets/ui/illustrations/mingqing_3x2.webp',
+    '2-12':'assets/ui/illustrations/ganzhoualley_3x2.webp',
+    '2-13':'assets/ui/illustrations/xilai_3x2.webp'
   };
   function nowLabelContent(name, l, key){
     const src = key && NOW_ICONS[key];
@@ -10977,7 +10976,7 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
   function refreshIntel(){ if(intelKey !== null) openIntel(intelKey, null, false); }
 
   // ===== 时间切片内嵌 3D 沙盘（Three.js + Blender GLB） =====
-  const MODEL_THUMBS = {"danxia":"assets/ui/inline_038_db140254.jpg","mati":"assets/ui/inline_039_897ae950.jpg","oldtown":"assets/ui/inline_040_8f4a7cda.jpg","shenlu":"assets/ui/inline_041_2fd868a5.jpg"};
+  const MODEL_THUMBS = {"danxia":"atlas3d/assets/preview/small/danxia.jpg","mati":"atlas3d/assets/preview/small/mati.jpg","oldtown":"atlas3d/assets/preview/small/oldtown.jpg","shenlu":"atlas3d/assets/preview/small/shenlu.jpg"};
   const MODELS_3D = [
     {id:'danxia', zh:'七彩丹霞', en:'Colorful Danxia', glb:'atlas3d/assets/models/danxia.glb', camera:{position:[13,9.5,13.5], target:[0,1.6,0]}, site_key:'0-0'},
     {id:'mati', zh:'马蹄寺', en:'Mati Grottoes', glb:'atlas3d/assets/models/mati.glb', camera:{position:[0,8.5,16], target:[0,3.2,-2.0]}, site_key:'1-0'},
@@ -12198,10 +12197,10 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
     beltroad:`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 150' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='d' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23dfe6d2'/%3E%3Cstop offset='.55' stop-color='%23b8c9a6'/%3E%3Cstop offset='1' stop-color='%237a9a6e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='150' fill='url(%23d)'/%3E%3Cpath d='M0 100 L110 74 L230 98 L350 72 L470 100 L580 78 L640 92 L640 150 L0 150 Z' fill='%235f8560' opacity='.9'/%3E%3Cpath d='M0 150 C 180 122 170 96 320 100 C 470 104 480 76 640 66' stroke='%23f2ecdb' stroke-width='8' fill='none' stroke-dasharray='16 10' opacity='.9'/%3E%3Ccircle cx='320' cy='100' r='5' fill='%23e0a84f'/%3E%3Ccircle cx='480' cy='79' r='5' fill='%23e0a84f' opacity='.7'/%3E%3Cpath d='M0 134 L160 122 L340 136 L500 124 L640 132 L640 150 L0 150 Z' fill='%234e6e46'/%3E%3C/svg%3E")`
   };
   // C · 统一摄影配图（AI 实景 · 丹霞暖调，替代扁平 SVG）
-  BANNERS.heritage = 'url("assets/banners/banner-heritage.jpg")';
-  BANNERS.exchange = 'url("assets/banners/banner-exchange.jpg")';
-  BANNERS.life = 'url("assets/banners/banner-life.jpg")';
-  BANNERS.beltroad = 'url("assets/banners/banner-beltroad.jpg")';
+  BANNERS.heritage = 'url("assets/banners/banner-heritage.webp")';
+  BANNERS.exchange = 'url("assets/banners/banner-exchange.webp")';
+  BANNERS.life = 'url("assets/banners/banner-life.webp")';
+  BANNERS.beltroad = 'url("assets/banners/banner-beltroad.webp")';
   function loadStories(){
     let list = [];
     try{ list = JSON.parse(localStorage.getItem(CONTRIB_KEY) || '[]'); }catch(e){ list = []; }
@@ -12555,7 +12554,7 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
   // ================= 统一牒面 drawPermit（A 轮：护照 / 我的护照 / 分享卡 三画布合一） =================
   // 一张牒面 = 牒头关防（随机倾角）+ 丹霞带 + 路线墨线 + 三印 + 二维码 + 出关火印
   function loadBandImg(cb){
-    const band = new Image(); band.src = 'assets/banners/banner-danxia.jpg';
+    const band = new Image(); band.src = 'assets/banners/banner-danxia.webp';
     band.onload = () => cb(band); band.onerror = () => cb(null);
   }
   // 钤印随机倾角：真实的印从不两次落得一样
@@ -14698,11 +14697,11 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
 })();
 (() => {
   Object.assign(UI_ASSETS.silhouettes, {
-    'w-city':'assets/ui/sil_citywalk.png',
-    'r-polo':'assets/ui/sil_luotuo.png',
-    'r-xuan':'assets/ui/sil_zhenyuan.png',
-    'r-qian':'assets/ui/sil_dafo.png',
-    'r-hsr':'assets/ui/sil_oldtown.png'
+    'w-city':'assets/ui/sil_citywalk.webp',
+    'r-polo':'assets/ui/sil_luotuo.webp',
+    'r-xuan':'assets/ui/sil_zhenyuan.webp',
+    'r-qian':'assets/ui/sil_dafo.webp',
+    'r-hsr':'assets/ui/sil_oldtown.webp'
   });
   const SCENE = {
     'w-city':'town', 'r-polo':'desert', 'r-xuan':'temple',
@@ -14744,141 +14743,141 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
 (() => {
   const ILLUSTRATIONS = {
     '0-0': {
-      src: 'assets/ui/illustrations/danxia_3x2.png',
-      fallback: ['assets/danxia_3x2.png','danxia_3x2.png','assets/danxia-ridge.jpg'],
+      src: 'assets/ui/illustrations/danxia_3x2.webp',
+      fallback: ['assets/danxia_3x2.webp','danxia_3x2.png','assets/danxia-ridge.webp'],
       inscription: 'illInscriptionDanxia'
     },
     '0-1': {
-      src: 'assets/ui/illustrations/binggou_3x2.png',
-      fallback: ['assets/binggou_3x2.png','binggou_3x2.png'],
+      src: 'assets/ui/illustrations/binggou_3x2.webp',
+      fallback: ['assets/binggou_3x2.webp','binggou_3x2.png'],
       inscription: 'illInscriptionBinggou'
     },
     '0-2': {
-      src: 'assets/ui/illustrations/pingshanhu_3x2.png',
-      fallback: ['assets/pingshanhu_3x2.png','pingshanhu_3x2.png'],
+      src: 'assets/ui/illustrations/pingshanhu_3x2.webp',
+      fallback: ['assets/pingshanhu_3x2.webp','pingshanhu_3x2.png'],
       inscription: 'illInscriptionPingshanhu'
     },
     '0-3': {
-      src: 'assets/ui/illustrations/waixinggu_3x2.png',
-      fallback: ['assets/waixinggu_3x2.png','waixinggu_3x2.png'],
+      src: 'assets/ui/illustrations/waixinggu_3x2.webp',
+      fallback: ['assets/waixinggu_3x2.webp','waixinggu_3x2.png'],
       inscription: 'illInscriptionWaixinggu'
     },
     '0-4': {
-      src: 'assets/ui/illustrations/baers_3x2.png',
-      fallback: ['assets/baers_3x2.png','baers_3x2.png'],
+      src: 'assets/ui/illustrations/baers_3x2.webp',
+      fallback: ['assets/baers_3x2.webp','baers_3x2.png'],
       inscription: 'illInscriptionBaers'
     },
     '0-5': {
-      src: 'assets/ui/illustrations/shandan_3x2.png',
-      fallback: ['assets/shandan_3x2.png','shandan_3x2.png'],
+      src: 'assets/ui/illustrations/shandan_3x2.webp',
+      fallback: ['assets/shandan_3x2.webp','shandan_3x2.png'],
       inscription: 'illInscriptionShandan'
     },
     '0-6': {
-      src: 'assets/ui/illustrations/yanzhi_3x2.png',
-      fallback: ['assets/yanzhi_3x2.png','yanzhi_3x2.png'],
+      src: 'assets/ui/illustrations/yanzhi_3x2.webp',
+      fallback: ['assets/yanzhi_3x2.webp','yanzhi_3x2.png'],
       inscription: 'illInscriptionYanzhi'
     },
     '0-7': {
-      src: 'assets/ui/illustrations/heihe_3x2.png',
-      fallback: ['assets/heihe_3x2.png','heihe_3x2.png'],
+      src: 'assets/ui/illustrations/heihe_3x2.webp',
+      fallback: ['assets/heihe_3x2.webp','heihe_3x2.png'],
       inscription: 'illInscriptionHeihe'
     },
     '1-0': {
-      src: 'assets/ui/illustrations/mati_3x2.png',
-      fallback: ['assets/mati_3x2.png','mati_3x2.png'],
+      src: 'assets/ui/illustrations/mati_3x2.webp',
+      fallback: ['assets/mati_3x2.webp','mati_3x2.png'],
       inscription: 'illInscriptionMati'
     },
     '1-1': {
-      src: 'assets/ui/illustrations/heishuiguo_3x2.png',
-      fallback: ['assets/heishuiguo_3x2.png','heishuiguo_3x2.png'],
+      src: 'assets/ui/illustrations/heishuiguo_3x2.webp',
+      fallback: ['assets/heishuiguo_3x2.webp','heishuiguo_3x2.png'],
       inscription: 'illInscriptionHeishuiguo'
     },
     '1-2': {
-      src: 'assets/ui/illustrations/dafo_3x2.png',
-      fallback: ['assets/dafo_3x2.png','dafo_3x2.png'],
+      src: 'assets/ui/illustrations/dafo_3x2.webp',
+      fallback: ['assets/dafo_3x2.webp','dafo_3x2.png'],
       inscription: 'illInscriptionDafo'
     },
     '1-3': {
-      src: 'assets/ui/illustrations/zhenyuan_3x2.png',
-      fallback: ['assets/zhenyuan_3x2.png','zhenyuan_3x2.png'],
+      src: 'assets/ui/illustrations/zhenyuan_3x2.webp',
+      fallback: ['assets/zhenyuan_3x2.webp','zhenyuan_3x2.png'],
       inscription: 'illInscriptionZhenyuan'
     },
     '1-4': {
-      src: 'assets/ui/illustrations/shanxi_3x2.png',
-      fallback: ['assets/shanxi_3x2.png','shanxi_3x2.png'],
+      src: 'assets/ui/illustrations/shanxi_3x2.webp',
+      fallback: ['assets/shanxi_3x2.webp','shanxi_3x2.png'],
       inscription: 'illInscriptionShanxi'
     },
     '1-5': {
-      src: 'assets/ui/illustrations/luotuo_3x2.png',
-      fallback: ['assets/luotuo_3x2.png','luotuo_3x2.png'],
+      src: 'assets/ui/illustrations/luotuo_3x2.webp',
+      fallback: ['assets/luotuo_3x2.webp','luotuo_3x2.png'],
       inscription: 'illInscriptionLuotuo'
     },
     '1-6': {
-      src: 'assets/ui/inline_047_9a1f6b39.jpg',
+      src: 'assets/ui/inline_047_9a1f6b39.webp',
       fallback: ['assets/biandu_3x2.png','biandu_3x2.png']
     },
     '1-7': {
-      src: 'assets/ui/illustrations/wenshushan_3x2.png',
-      fallback: ['assets/ui/inline_048_4bed7aa1.jpg','assets/wenshushan_3x2.png','wenshushan_3x2.png']
+      src: 'assets/ui/illustrations/wenshushan_3x2.webp',
+      fallback: ['assets/ui/inline_048_4bed7aa1.webp','assets/wenshushan_3x2.png','wenshushan_3x2.png']
     },
     '1-8': {
-      src: 'assets/ui/illustrations/wulan_3x2.png',
-      fallback: ['assets/ui/inline_049_086ab577.jpg','assets/wulan_3x2.png','wulan_3x2.png']
+      src: 'assets/ui/illustrations/wulan_3x2.webp',
+      fallback: ['assets/ui/inline_049_086ab577.webp','assets/wulan_3x2.png','wulan_3x2.png']
     },
     '1-9': {
-      src: 'assets/ui/illustrations/xilu_3x2.png',
-      fallback: ['assets/ui/inline_050_a42589a6.jpg','assets/xilu_3x2.png','xilu_3x2.png']
+      src: 'assets/ui/illustrations/xilu_3x2.webp',
+      fallback: ['assets/ui/inline_050_a42589a6.webp','assets/xilu_3x2.png','xilu_3x2.png']
     },
     '1-10': {
-      src: 'assets/ui/illustrations/yugur_3x2.png',
-      fallback: ['assets/ui/inline_051_16c2dda0.jpg','assets/yugur_3x2.png','yugur_3x2.png']
+      src: 'assets/ui/illustrations/yugur_3x2.webp',
+      fallback: ['assets/ui/inline_051_16c2dda0.webp','assets/yugur_3x2.png','yugur_3x2.png']
     }
 ,
     '2-9': {
-      src: 'assets/ui/illustrations/museum_3x2.png',
-      fallback: ['assets/ui/inline_052_4891c49d.jpg']
+      src: 'assets/ui/illustrations/museum_3x2.webp',
+      fallback: ['generated-images/museum2d9_fallback.jpg']
     }
 ,
     '2-3': {
-      src: 'assets/ui/illustrations/ganzhou_3x2.png',
-      fallback: ['assets/ui/inline_053_4e2d7d6f.jpg']
+      src: 'assets/ui/illustrations/ganzhou_3x2.webp',
+      fallback: ['generated-images/ganzhou2d3_fallback.jpg']
     }
 ,
     '2-4': {
-      src: 'assets/ui/illustrations/wetland_3x2.png',
-      fallback: ['assets/ui/inline_054_7dcbcfb4.jpg']
+      src: 'assets/ui/illustrations/wetland_3x2.webp',
+      fallback: ['generated-images/wetland2d4_fallback.jpg']
     }
 ,
     '2-5': {
-      src: 'assets/ui/illustrations/danxiakou_3x2.png',
-      fallback: ['assets/ui/inline_055_415e3058.jpg']
+      src: 'assets/ui/illustrations/danxiakou_3x2.webp',
+      fallback: ['generated-images/danxiakou2d5_fallback.jpg']
     }
 ,
     '2-6': {
-      src: 'assets/ui/illustrations/desert_3x2.png',
-      fallback: ['assets/ui/inline_056_5d358a27.jpg']
+      src: 'assets/ui/illustrations/desert_3x2.webp',
+      fallback: ['generated-images/desert2d6_fallback.jpg']
     }
 ,
     '2-7': {
-      src: 'assets/ui/illustrations/lushuiwan_3x2.png',
-      fallback: ['assets/ui/inline_057_9f3c369d.jpg']
+      src: 'assets/ui/illustrations/lushuiwan_3x2.webp',
+      fallback: ['generated-images/lushuiwan2d7_fallback.jpg']
     }
 ,
     '2-10': {
-      src: 'assets/ui/illustrations/wanshou_3x2.png',
-      fallback: ['assets/ui/inline_058_7aba51a6.jpg']
+      src: 'assets/ui/illustrations/wanshou_3x2.webp',
+      fallback: ['assets/ui/inline_058_7aba51a6.webp']
     },
     '2-11': {
-      src: 'assets/ui/illustrations/mingqing_3x2.png',
-      fallback: ['assets/ui/inline_059_310581e0.jpg']
+      src: 'assets/ui/illustrations/mingqing_3x2.webp',
+      fallback: ['assets/ui/inline_059_310581e0.webp']
     },
     '2-12': {
-      src: 'assets/ui/illustrations/ganzhoualley_3x2.png',
-      fallback: ['assets/ui/inline_060_0db10a76.jpg']
+      src: 'assets/ui/illustrations/ganzhoualley_3x2.webp',
+      fallback: ['assets/ui/inline_060_0db10a76.webp']
     },
     '2-13': {
-      src: 'assets/ui/illustrations/xilai_3x2.png',
-      fallback: ['assets/ui/inline_061_c21e8637.jpg']
+      src: 'assets/ui/illustrations/xilai_3x2.webp',
+      fallback: ['assets/ui/inline_061_c21e8637.webp']
     }
   };
   const E = v => esc(v == null ? '' : String(v));
