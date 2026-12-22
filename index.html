@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#efe3c8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%238c3420'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38' font-family='serif' fill='%23f3e2c2'%3E%E5%BC%A0%3C/text%3E%3C/svg%3E">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
 <title>Zhangye Layers · Time Slice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* required styles */
 
@@ -10034,7 +10035,7 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
       setTimeout(() => {
         if(!img.isConnected) return;
         img.src = base + '?retry=' + (n + 1) + '_' + Date.now();
-      }, 180 * (n + 1));
+      }, 1200 * (n + 1));
       return;
     }
     if(box) box.classList.remove('has');
@@ -14904,7 +14905,7 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
       : (SITES[key] ? localizedField(SITES[key], 'name') : '');
     const withVer = p => p && p.indexOf('data:') === 0 ? p : p + '?v=20261208ba';
     box.className = 'illustration-scene';
-    box.innerHTML = `<img src="${E(withVer(src))}" alt="" data-fallback="${E(fallback.join('|'))}"><i class="ill-light" aria-hidden="true"></i><span class="ill-inscription">${E(inscription)}</span><span class="ill-hint" data-i18n="illFocusHint">${E(I18N[lang].illFocusHint || '')}</span>`;
+    box.innerHTML = `<img src="${E(withVer(src))}" alt="" decoding="async" data-fallback="${E(fallback.join('|'))}"><i class="ill-light" aria-hidden="true"></i><span class="ill-inscription">${E(inscription)}</span><span class="ill-hint" data-i18n="illFocusHint">${E(I18N[lang].illFocusHint || '')}</span>`;
     const illImg = box.querySelector('img');
     illImg.addEventListener('error', function(){
       const list = (this.dataset.fallback || '').split('|').filter(Boolean);
