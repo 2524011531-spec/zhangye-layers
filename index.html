@@ -13795,6 +13795,13 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
       const ni = Math.max(0, Math.min(SLICES.length - 1, cur + (down ? 1 : -1)));
       if(ni !== cur) scrollSlice(ni);
     });
+    // P0 · 延迟预加载：景点详情图 + 明信片图（点开时已缓存，避免 GitHub Pages 慢导致的空白/无图案）
+    setTimeout(() => {
+      try{
+        const urls = [...new Set([...(Object.values(SITE_IMG)||[]), ...(Object.values(NOW_ICONS)||[])].filter(Boolean))];
+        urls.forEach(u => { const im = new Image(); im.src = u; });
+      }catch(e){}
+    }, 1200);
   };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 (() => {
