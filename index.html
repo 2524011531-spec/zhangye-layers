@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%238c3420'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38' font-family='serif' fill='%23f3e2c2'%3E%E5%BC%A0%3C/text%3E%3C/svg%3E">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
-<title>Zhangye Layers · Time Slice</title>
+<title>Zhangye Layers · An Interactive Journal of the Hexi Corridor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -725,7 +725,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     animation:kenburns 30s var(--ease) infinite alternate;will-change:transform}
   @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.14) translateY(-2%)}}
   .splash-scrim{position:absolute;inset:0;z-index:0;pointer-events:none;
-    background:linear-gradient(180deg,rgba(8,5,3,.46),rgba(8,5,3,.12) 42%,rgba(8,5,3,.26) 72%,rgba(8,5,3,.64))}
+    background:linear-gradient(180deg,rgba(8,5,3,.46),rgba(8,5,3,.24) 34%,rgba(8,5,3,.42) 50%,rgba(8,5,3,.44) 70%,rgba(8,5,3,.66))}
   /* 神秘感①：黎明前大漠夜空——星点闪烁 */
   .splash-stars{position:absolute;top:0;left:0;right:0;height:52%;z-index:1;pointer-events:none}
   .splash-stars i{position:absolute;top:0;left:0;width:1.4px;height:1.4px;border-radius:50%;
@@ -2018,6 +2018,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .ss-actions .post.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
   .ss-head{margin-bottom:12px;padding-right:34px}
   .ss-kicker{font-family:var(--display);font-size:15px;font-weight:600;color:var(--gold);letter-spacing:1.5px}
+  .ss-tag{display:block;margin-bottom:3px;font-family:var(--sans);font-size:10px;letter-spacing:2.2px;color:var(--muted)}
   .fold-strip{position:relative;height:58px;margin-top:10px;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;background:var(--bg2)}
   .fold-strip .fs-top,.fold-strip .fs-bottom{position:absolute;left:0;right:0;display:flex;align-items:center;padding:0 10px;font-size:9px;letter-spacing:1.2px;color:var(--text);text-shadow:0 1px 4px rgba(0,0,0,.5)}
   .fold-strip .fs-top{top:0;height:50%;background:var(--strata)}
@@ -2253,8 +2254,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
   @keyframes riddleIn{from{opacity:0;letter-spacing:4px;filter:blur(4px)}
     to{opacity:1;letter-spacing:2.4px;filter:blur(0)}}
   /* 渐进披露：splash 长文案（deck + 低语）默认收起，感兴趣再展开 */
-  .splash-more-btn,.deck-more-btn{position:relative;z-index:2;margin-top:16px;background:none;border:0;padding:6px 10px;cursor:pointer;
-    color:rgba(245,238,224,.66);font-family:var(--display);font-size:10px;letter-spacing:2.6px;text-transform:uppercase;
+  .splash-more-btn,.deck-more-btn{position:relative;z-index:2;margin-top:20px;background:none;border:0;padding:6px 10px;cursor:pointer;
+    color:rgba(245,238,224,.82);font-family:var(--display);font-size:10.5px;letter-spacing:2.6px;text-transform:uppercase;
     text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(245,238,224,.3);
     transition:color .3s}
   .splash-more-btn::before,.deck-more-btn::before{content:'+';margin-right:7px;font-size:12px}
@@ -2266,7 +2267,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     background:rgba(8,5,3,.6);backdrop-filter:blur(4px);border:1px solid rgba(224,168,79,.2);
     animation:fadeUp .5s ease-out}
   /* 文案改为相对「展开」显影：原 deckIn/riddleIn/ruleGrow 按页面加载计时，早展开会看到空框 */
-  .splash-more .splash-deck{margin-top:0}
+  .splash-more .splash-deck{margin-top:0;font-size:13.5px;line-height:1.65}
+  /* 展开时让底部印章淡出，避免被说明卡片上沿压住 */
+  #splash.more-open .s-seal{opacity:0!important;pointer-events:none}
   .splash-more .splash-deck,.splash-more .splash-riddle{opacity:1;animation:none}
   .splash-more .splash-deck::before{animation:none;transform:scaleX(1)}
   .splash-more .splash-riddle{color:rgba(226,206,180,.72);margin-top:8px}
@@ -3855,12 +3858,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 }
 /* ===== 首访动线重构 · 目标可见、层级收敛、渐进披露 ===== */
 .splash-brand{animation-delay:.55s}
-.splash-tag{margin-top:14px;font-size:10.5px;letter-spacing:2px;animation-delay:.95s}
-.splash-tag::before,.splash-tag::after{width:18px;margin:0 7px}
-.splash-position{position:relative;z-index:1;margin-top:8px;font:600 11px/1.5 var(--sans);letter-spacing:2px;color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.6);opacity:0;animation:fadeUp 1s ease-out 1.05s forwards}
-.splash-quest{position:relative;z-index:1;margin-top:13px;padding:0 20px;
-  font:400 9.5px/1.6 var(--sans);letter-spacing:.6px;color:rgba(245,238,224,.76);
-  text-shadow:0 2px 12px rgba(0,0,0,.6);opacity:0;animation:fadeUp 1s ease-out 1.3s forwards}
+.splash-tag{margin-top:18px;font-size:13.5px;font-weight:600;letter-spacing:3px;line-height:1.4;color:#f2c680;text-shadow:0 2px 18px rgba(0,0,0,.8),0 1px 3px rgba(0,0,0,.65);animation-delay:.95s}
+.splash-tag::before,.splash-tag::after{width:24px;margin:0 10px;background:rgba(242,198,128,.6)}
+.splash-position{position:relative;z-index:1;margin-top:7px;font-family:var(--display);font-weight:500;font-size:16.5px;line-height:1.4;letter-spacing:1.2px;color:rgba(248,242,232,.96);text-shadow:0 2px 18px rgba(0,0,0,.8),0 1px 3px rgba(0,0,0,.6);opacity:0;animation:fadeUp 1s ease-out 1.05s forwards}
 .enter{bottom:70px;width:250px;padding:14px 0;font-size:12px;letter-spacing:2.6px;animation-delay:1.15s;
   background:rgba(140,52,32,.88);border-color:rgba(245,238,224,.62);color:#fff5e6;font-weight:600}
 .enter:hover{background:rgba(176,58,36,.96);border-color:#fff5e6;color:#fff;letter-spacing:3.2px}
@@ -3975,7 +3975,8 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
 }
 @media (max-width:560px){
   .enter{bottom:62px;width:230px;font-size:11px;letter-spacing:2.2px}
-  .splash-quest{font-size:9px;letter-spacing:.3px}
+  .splash-tag{font-size:12px;letter-spacing:2.4px;margin-top:14px}
+  .splash-position{font-size:14px;letter-spacing:.8px}
   .quest{margin:0 8px 6px;padding:5px 6px 6px}
   .qstep{font-size:8px;gap:2px;padding:3px 2px}
   .qstep .qn{width:13px;height:13px;font-size:8px}
@@ -4024,17 +4025,16 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
     <canvas id="dust"></canvas>
     <div class="splash-strata" id="splashStrata"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="splash-brand" translate="no" data-i18n="brandName">ZHANGYE LAYERS</div>
-    <div class="splash-tag" data-i18n="splashTag">One site · one story · one stamp</div>
-    <div class="splash-position" data-i18n="splashPos">3 minutes · 3 layers · over 100 million years</div>
-    <div class="splash-quest" data-i18n="splashQuest">PICK A SITE → READ → STAMP → YOUR PASSPORT</div>
-    <div class="build-tag" translate="no" data-i18n="buildTag">v49 · BUILD 2026-12-02 · EXTERNAL MODEL EDITION</div>
-    <button type="button" class="splash-more-btn" id="splashMoreBtn" aria-expanded="false" data-i18n="splashMore" onclick="toggleSplashMore()">ABOUT · MORE</button>
+    <div class="splash-tag" data-i18n="splashTag">WHERE TIME FOLDS</div>
+    <div class="splash-position" data-i18n="splashPos">The Silk Road’s Hidden Layer</div>
+    
+    <button type="button" class="splash-more-btn" id="splashMoreBtn" aria-expanded="false" data-i18n="splashMore" onclick="toggleSplashMore()">ABOUT</button>
     <div class="splash-more" id="splashMore">
-      <div class="splash-deck" data-i18n="splashDeck">Read a place. Stamp it. Watch your stops become a route — then carry your own passport out.</div>
+      <div class="splash-deck" data-i18n="splashDeck">Three modules, one journey: Time Slice, Silk Road Passport (including the Story Wall), and Local Decoder. Pick a site, read its story, stamp it, and carry your own passport out.</div>
       <div class="splash-riddle" data-i18n="splashRiddle">The mountain remembers what the road forgets</div>
     </div>
     <div class="s-seal" data-i18n="brandSeal">ZHANGYE</div>
-    <a href="#" class="enter" data-i18n="enter" onclick="enter(event)">START · PICK A SITE</a>
+    <a href="#" class="enter" data-i18n="enter" onclick="enter(event)">ENTER</a>
   </div>
 
   <!-- 时间切片 -->
@@ -4263,6 +4263,7 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
     <div class="sample-sheet-panel">
       <button type="button" class="ss-close" aria-label="close" onclick="closeSampleSheet()">×</button>
       <div class="ss-head">
+        <span class="ss-tag" data-i18n="sampleTag">SAMPLE PASSPORT</span>
         <span class="ss-kicker" id="ssTitle"></span>
         <div class="fold-strip" aria-hidden="true">
           <span class="fs-top" data-i18n="lgGeo"></span><i class="fs-seam"></i><span class="fs-bottom" data-i18n="lgCiv"></span>
@@ -8980,10 +8981,9 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
   // ================= 语言包（英文优先，中文为第二语言） =================
   const I18N = {
     en:{
-      corridor:'HEXI CORRIDOR · THREE CHAPTERS · STATION 1: ZHANGYE', enter:'START · PICK A SITE',
+      corridor:'HEXI CORRIDOR · THREE CHAPTERS · STATION 1: ZHANGYE', enter:'ENTER',
       city0:'Zhangye', city1:'Dunhuang', city2:'Jiayuguan',
-      nav0:'Pick a site', nav2:'My passport', nav3:'Rebuild the Nearby',
-      splashQuest:'PICK A SITE → READ → STAMP → YOUR PASSPORT',
+      nav0:'Time Slice', nav2:'Passport', nav3:'Local Decoder',
       questAria:'Your four-step journey', quest1:'Pick a site', quest2:'Read its story', quest3:'Stamp it', quest4:'Get passport',
       questTip1:'Tap the gold-ringed "Rainbow Danxia" pin on the map',
       questTip2:'Read the card — landform, era, human traces',
@@ -9010,7 +9010,7 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
       storyDeck:`Journey West, Silk Road — your seal awaits.`,
       knowT:'Did you know?', deckKicker:'PROLOGUE', heroKicker:'Travellers of this road', factsKicker:'What travelled the Silk Road?',
       factsSwipe:'Swipe to explore', factsDot:'Show position $1 of $2', factsPrev:'Previous cargo', factsNext:'Next cargo',
-      pmStamps:'$1 / $2 seals', pmEmpty:'Your passport is still blank. Stamp your first stop on the timeline.',
+      pmStamps:'$1 / $2 seals', pmEmpty:'Your passport is still blank. Stamp your first stop on the Time Slice map.',
       pmGoing:'You have $1 seals. Keep stamping places along the road.', pmDone:'Your passport is full — download it below.', pmGo:'Go stamp →',
       // 印谱收藏墙 + 个性化游记（施工指令 6，只增不改）
       cwEntry:`Collector's Wall`, cwEntrySub:`Your stamps, ranks and travellers — in one book`, cwTitle:`Collector's Wall`,
@@ -9027,7 +9027,7 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
       youName:'You', youDesc:`The road is not history. It's a relay — the caravan is still moving, and your passport joins the same line of seals.`,
       youRoute:'Anywhere → Zhangye', youClaim:'Set off now', clearHint:`Collect seals like a pilgrim on the Camino — each one proves you passed this gate`,
       caravanNo:'CARAVAN No.',
-      unlock:'View sample passport', passTitle:'SILK ROAD PASSPORT',
+      unlock:'View sample passport', sampleTag:'SAMPLE PASSPORT', passTitle:'SILK ROAD PASSPORT',
       posterTagline:`This traveller's journey through Zhangye crosses over 100 million years of strata and 2,000 years of Silk Road.`,
       savePass:'Save passport', sampleMine:'Make my own',
       decodeTitle:'Rebuild the Nearby', decodeSub:'Start with a bowl of noodles, a sign, a craft — piece Zhangye back together.',
@@ -9044,28 +9044,28 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
       postcardWhy:'Turn this place into a postcard — mail it to your future self',
       pcTitle:'$1 — mailed to your future self', pcSub:'Saved to your passport · download anytime',
       pcSave:'Save postcard', pcDone:'Done',
-      logSub:'Added to your passport · $1 / $2 stops', goJournal:'Open passport →',
+      logSub:'Added to your passport · $1 / $2 site seals', goJournal:'Open passport →',
       clearStop:'Stamp this stop', cleared:'Stamped', clearedKicker:'Stamped stops',
       clearedEmpty:'No stamps yet — tap a site on the map and press Stamp this stop.',
-      clearedToast:'Stamped · added to your passport', passSeals:'stops',
+      clearedToast:'Stamped · added to your passport', passSeals:'site seals',
       signPick:'Small things nearby', decSave:'Add this line to your passport', decSaved:'Added to your passport',
       decKicker:'Rebuilt nearby', decSeals:'things', decEmpty:'Nothing rebuilt yet — pick a small thing nearby and connect its line.',
       corridorHere:'HERE',
       fpAdd:'Add to footprint', fpSaved:'Saved', fpEmpty:'Nothing stamped yet — tap a site on the map, then press Stamp.',
       myPass:'Create my Silk Road passport', myPassSub:'Your own passage, sealed with your name.', pfOpen:'Set off now', pfClose:'Close',
-      toWallT:'Write your journey onto the Wall', toWallS:'Let later travellers read what this road feels like today.',
+      toWallT:'Add your journey to the Story Wall', toWallS:'Let later travellers read what this road feels like today.',
       fName:'Your name', fFrom:'From', fTo:'To', fTitle:'Title', genPass:'Generate my passport', genPassBusy:'Stamping…', genPassDone:'Passport ready',
-      splashDeck:'Read a place. Stamp it. Watch your stops become a route — then carry your own passport out.',
-      splashTag:'One site · one story · one stamp', splashPos:'3 minutes · 3 layers · over 100 million years',
+      splashDeck:'Three modules, one journey: Time Slice, Silk Road Passport (including the Story Wall), and Local Decoder. Pick a site, read its story, stamp it, and carry your own passport out.',
+      splashTag:'WHERE TIME FOLDS', splashPos:'The Silk Road’s Hidden Layer',
       splashRiddle:'The mountain remembers what the road forgets',
-      splashMore:'ABOUT · MORE', splashLess:'CLOSE',
+      splashMore:'ABOUT', splashLess:'CLOSE',
       heroMore:'READ MORE', heroLess:'LESS',
       wallKicker:'Crowdsourced stories',
-      wallDeck:`Real stories from real travellers — your words become part of a shared story of the road today.`,
+      wallDeck:`Stories from travellers on the road — your words join the shared story of the Silk Road today.`,
       wallByline:'Edited desk · contributions from the road',
       featuredLabel:`Editor's picks`, contribLabel:`Travellers' contributions`,
       cTitlePh:'A headline for your story', cAuthorPh:'Your name', cOriginPh:'Where you are from', cBodyPh:'Tell your story — a person, a place, a moment on the Silk Road…',
-      topic0:'Heritage', topic1:'Cross-cultural', topic2:'Local life', topic3:'Modern road',
+      topic0:'Silk Road Heritage', topic1:'Cross-cultural', topic2:'Local life', topic3:'Modern Silk Road',
       filterAll:'All', markPick:`Mark as editor's pick`, unPick:'Remove pick', pickedTag:`Editor's pick`,
       featSeal:'FEATURED', statsStories:'Stories', statsOrigins:'Origins', statsVoices:'Traveller voices',
       wallTimeKicker:'Travellers from $1 countries, walking a road two thousand years in the making.',
@@ -9095,17 +9095,17 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
       shareCopyBtn:'Copy line', shareDlBtn:'Save card',
       shareCopied:'Share line copied — pass it on',
       storyShareKicker:'STORY · ZHANGYE LAYERS',
-      brandSeal:'ZHANGYE', brandName:'ZHANGYE LAYERS', pageTitle:'Zhangye Layers · An Interactive Journal of the Hexi Corridor', buildTag:'v49 · BUILD 2026-12-02 · EXTERNAL MODEL EDITION',
+      brandSeal:'ZHANGYE', brandName:'ZHANGYE LAYERS', pageTitle:'Zhangye Layers · An Interactive Journal of the Hexi Corridor',
       logSeal:'✓', sealInk0:'LAND', sealInk1:'STREET', sealInk2:'NOTE',
       foodSticker:'Add your own street sticker', foodStickerTip:'Optional: upload a photo from your table',
       sliceCn0:'100+ MILLION YEARS', sliceCn1:'2,000 YEARS', sliceCn2:'RIGHT NOW',
       sliceVert0:'100M+', sliceVert1:'2K', sliceVert2:'NOW',
       pgSeal0:'I', pgSeal1:'II', pgSeal2:'III',
-      story3d:'VIEW CARD', viewSite:'Open · $1', profileSection:'TIME SECTION',
-      view3dKicker:'SHOWCASE', view3dHint:'Explore landform · time · human trace',
+      story3d:'VIEW INTEL CARD', viewSite:'Open · $1', profileSection:'TIME SECTION',
+      view3dKicker:'INTEL CARD', view3dHint:'Explore landform · time · human trace',
       close3d:'Close', close3dAria:'Close 3D sandbox', fold3dAria:'Toggle info',
-      expand3d:'More', collapse3d:'Less', mode3d:'VIEW CARD', mode3dFlat:'VIEW CARD', mode3dLoading:'Opening…', mode3dFail:'Card unavailable',
-      intel3d:'VIEW SHOWCASE', intelMeta:'ZHANGYE · HEXI CORRIDOR',
+      expand3d:'More', collapse3d:'Less', mode3d:'INTEL CARD', mode3dFlat:'INTEL CARD', mode3dLoading:'Opening…', mode3dFail:'Card unavailable',
+      intel3d:'VIEW INTEL CARD', intelMeta:'ZHANGYE · HEXI CORRIDOR',
       langEnLabel:'EN', langZhLabel:'中文', legend:'Legend',
       passportPage:'PASSPORT PAGE', gateNo:'GATE $1', ticketNo:'No. $1', specimen:'SPECIMEN', specScale:'1.7 m', north:'N', illInscriptionDanxia:'Danxia · Layers of Time', illInscriptionBinggou:'Binggou · Frozen Stone Palace', illInscriptionPingshanhu:'Pingshanhu · Canyon in a Slit', illInscriptionWaixinggu:'Waixinggu · Stone Window', illInscriptionBaers:'Bars · Above the Snowline', illInscriptionDafo:'Dafo · Gate to the Reclining Buddha', illInscriptionMati:'Mati · Carved into the Cliff', illInscriptionZhenyuan:'Zhenyuan · Ming Drum Tower', illInscriptionShanxi:'Shanxi Guild Hall · Merchant Legacy', illInscriptionLuotuo:'Luotuo City · Han-Tang Ruins', illInscriptionHeishuiguo:'Heishuiguo · Rammed-Earth Ruins', illInscriptionShandan:'Shandan · Horses Under Qilian', illInscriptionYanzhi:'Yanzhi · Green Valley', illInscriptionHeihe:'Heihe · Weak Water Reed Marsh', noteGeo:'LANDFORM', noteEra:'TIME', noteHuman:'HUMAN TRACE',
       docentStart:'HEAR THE DOCENT', docentKicker:'DOCENT · 3 GATES', docentPlay:'Pause', docentResume:'Resume', docentPrev:'Prev', docentNext:'Next', docentExit:'Exit', docentEmpty:'No narration for this stop.',
@@ -9117,11 +9117,10 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
       v3Coord:'ZHANGYE · HEXI CORRIDOR'
     },
     zh:{
-      corridor:'河西走廊 · 丝路三章 · 第一站：张掖', enter:'开始 · 选一处景点',
+      corridor:'河西走廊 · 丝路三章 · 第一站：张掖', enter:'ENTER · 启程',
       city0:'张掖', city1:'敦煌', city2:'嘉峪关',
-      nav0:'选景点', nav2:'通关文牒', nav3:'重建附近',
-      splashQuest:'选景点 → 读故事 → 盖通关章 → 生成通关文牒',
-      questAria:'四步通关动线', quest1:'选景点', quest2:'读故事', quest3:'盖通关章', quest4:'生成文牒',
+      nav0:'时间切片', nav2:'通关文牒', nav3:'在地解码',
+      questAria:'四步通关动线', quest1:'选站点', quest2:'读故事', quest3:'盖通关章', quest4:'生成文牒',
       questTip1:'点地图上带金圈的「七彩丹霞」',
       questTip2:'读完卡片里的地貌、年代与人文',
       questTip3:'按下朱红的「盖通关章」，落下第一枚章',
@@ -9130,10 +9129,10 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
       questGo:'带我去 →', questGoDone:'再看文牒 →', questFilter:'筛选',
       questStamped:'第一枚章已落定 · 足迹开始连成路线', questStampedAct:'看文牒',
       questEmptyTitle:'你的文牒还是空白',
-      questEmptySub:'选一处景点，读它的故事，盖下第一枚通关章，路线就从这里开始。',
-      questEmptyGo:'去选景点 →', illFocusHint:'点按显影',
+      questEmptySub:'选一处站点，读它的故事，盖下第一枚通关章，路线就从这里开始。',
+      questEmptyGo:'去选站点 →', illFocusHint:'点按显影',
       tourStart:'▶ 导览走廊', tourStop:'■ 停止导览',
-      places:'处', axis0:'2亿年', axis1:'2千年', axis2:'此刻', span0:'一亿多年', span1:'两千年', span2:'此刻正在发生', timePos:'时间坐标', timeHint:'← 点击时间层切换', depthGeo:'地质年代', depthCiv:'历史年代', depthNow:'此刻正在发生', citymark0:'七彩丹霞', citymark1:'马蹄寺石窟', citymark2:'甘州牌楼', citymarkK:'张掖地标', routeSilk:'丝路古道', routeWalk:'城市漫步', routeOff:'全部', routeDone:'处已打卡', todayToggle:'今日张掖', todayTitle:'今日张掖', todayMorning:'晨 8:00', todayMorningD:'牌楼光影、豆浆热气', todayNoon:'午 12:00', todayNoonD:'甘州市场、臊面与炒炮', todayNight:'夜 19:00', todayNightD:'碱滩灯阵、湿地晚风', todayRouteL:'推荐动线', todayRoute:'牌楼 → 大佛寺 → 甘州市场 → 湿地公园', chapter:'篇章', scrollHint:'点击时间层 · 切换',
+      places:'处', axis0:'2亿年', axis1:'2千年', axis2:'此刻', span0:'一亿多年', span1:'两千年', span2:'此刻正在发生', timePos:'时间坐标', timeHint:'← 点击时间层切换', depthGeo:'地质年代', depthCiv:'历史年代', depthNow:'此刻正在发生', citymark0:'七彩丹霞', citymark1:'马蹄寺石窟', citymark2:'甘州牌楼', citymarkK:'张掖地标', routeSilk:'丝路古道', routeWalk:'城市漫步', routeOff:'全部', routeDone:'处已打卡', todayToggle:'今日张掖', todayTitle:'今日张掖', todayMorning:'晨 8:00', todayMorningD:'牌楼光影、豆浆热气', todayNoon:'午 12:00', todayNoonD:'甘州市场、臊子面与炒炮', todayNight:'夜 19:00', todayNightD:'九曲黄河灯阵、湿地晚风', todayRouteL:'推荐动线', todayRoute:'牌楼 → 大佛寺 → 甘州市场 → 湿地公园', chapter:'篇章', scrollHint:'点击时间层 · 切换',
       nextLayer:'下一层', backTop:'回到起点', swipeTip:'点击时间刻度 · 切换三重时间',
       wallTitle:'丝路故事墙', wallSub:'写下你与张掖、与丝路的一段故事，让时间在这里交汇。',
       emptyWall:'还没有故事——写下第一段吧。', add:'＋ 写下我的丝路故事',
@@ -9147,7 +9146,7 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
       storyDeck:'西游换文牒，丝路传密语——每道朱印，等你续写。',
       knowT:'你知道吗？', deckKicker:'题记', heroKicker:'走过这条路的人', factsKicker:'这条路上，都运过什么？',
       factsSwipe:'左右滑动查看更多', factsDot:'查看第 $1 组，共 $2 组', factsPrev:'上一组货物', factsNext:'下一组货物',
-      pmStamps:'$1 / $2 枚关防印', pmEmpty:'你的文牒还空着。去时间轴盖上第一枚章。',
+      pmStamps:'$1 / $2 枚关防印', pmEmpty:'你的文牒还空着。去时间切片，盖下第一枚关防印。',
       pmGoing:'你已盖下 $1 枚印。沿着这条路继续走。', pmDone:'文牒已集齐——在下方下载它。', pmGo:'去盖章 →',
       // 印谱收藏墙 + 个性化游记（施工指令 6，只增不改）
       cwEntry:'印谱收藏墙', cwEntrySub:'你的印章、称号与行者——收进同一本册子', cwTitle:'印谱收藏墙',
@@ -9164,10 +9163,10 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
       youName:'你', youDesc:'这条路不是历史，是一场接力——驼队仍在行进，你的通关文牒也会成为这串印记里的一枚。',
       youRoute:'任何地方 → 张掖', youClaim:'即刻启程', clearHint:'像朝圣之路的通关朱印——每一枚印，都证明你走过这道关',
       caravanNo:'驼队行序',
-      unlock:'轻触 · 看这张文牒', passTitle:'丝路通关文牒',
+      unlock:'轻触 · 看这张文牒', sampleTag:'样牒', passTitle:'丝路通关文牒',
       posterTagline:'这位行者的张掖之行，穿越一亿多年的岩层与两千年的丝路。',
       savePass:'保存通关文牒', sampleMine:'换成我的文牒',
-      decodeTitle:'重建附近', decodeSub:'从一碗面、一块匾、一门手艺开始，把张掖重新拼回来。',
+      decodeTitle:'在地解码 · 重建附近', decodeSub:'从一碗面、一块匾、一门手艺开始，把张掖重新拼回来。',
       decodeHint:'轻触一件，开始重建', scanAgain:'再重建一件',
       quizQ:'辨认来路', quizRight:'接上了', quizMiss:'还差一线',
       rbNear:'眼前', rbFrom:'来路', rbFar:'远方',
@@ -9176,29 +9175,29 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
       close:'关闭',
       zoomIn:'放大地图', zoomOut:'缩小地图', resetView:'复位地图视图',
       vpGeo:'地质时间观测点', vpCiv:'文明时间观测点', vpNow:'当下观测点',
-      stamp:'盖下此站', stamped:'已盖章',
+      stamp:'盖通关章', stamped:'已盖章',
       postcard:'寄张明信片', postcardAgain:'再寄一张',
       postcardWhy:'把这里做成一张明信片，寄给未来的自己',
       pcTitle:'$1 · 已寄给未来的自己', pcSub:'明信片已收入通关文牒 · 随时可保存带走',
       pcSave:'保存明信片', pcDone:'收好',
-      logSub:'已记入通关文牒 · 已集 $1 / $2 站', goJournal:'看通关文牒 →',
+      logSub:'已记入通关文牒 · 已集 $1 / $2 枚关防印', goJournal:'看通关文牒 →',
       clearStop:'盖通关章', cleared:'已盖章', clearedKicker:'盖章记录',
-      clearedEmpty:'还没有盖章——在地图上点击景点，按下「盖通关章」。',
-      clearedToast:'已盖章 · 记入通关文牒', passSeals:'站',
+      clearedEmpty:'还没有盖章——在地图上点选站点，按下「盖通关章」。',
+      clearedToast:'已盖章 · 记入通关文牒', passSeals:'枚关防印',
       signPick:'附近拾到的小事', decSave:'把这条线收进文牒', decSaved:'已收进文牒',
       decKicker:'已重建的附近', decSeals:'件', decEmpty:'还没有重建的附近——拾一件小事，接上一条线。',
       corridorHere:'此站',
-      fpAdd:'加入足迹', fpSaved:'已收藏', fpEmpty:'还没有盖过章——点击地图上的景点，按下「盖下此章」。',
+      fpAdd:'加入足迹', fpSaved:'已收藏', fpEmpty:'还没有盖过章——在地图上点选站点，按下「盖通关章」。',
       myPass:'生成我的通关文牒', myPassSub:'属于你自己的丝路通关文牒，印着你的名字。', pfOpen:'即刻启程', pfClose:'收起',
-      toWallT:'把你的通关见闻写上故事墙', toWallS:'让后来的旅人，读到这条路的今天。',
+      toWallT:'去故事墙，写下你的通关见闻', toWallS:'让后来的旅人，读到这条路的今天。',
       fName:'你的名字', fFrom:'出发地', fTo:'目的地', fTitle:'称号', genPass:'生成我的通关文牒', genPassBusy:'钤印中…', genPassDone:'文牒已成',
-      splashDeck:'读一处地方，盖一枚章，看足迹连成路线，最后带走属于自己的通关文牒。',
-      splashTag:'一处景点 · 一段故事 · 一枚章', splashPos:'三分钟 · 三个时间层 · 一亿多年',
+      splashDeck:'三大功能模块，一条动线：时间切片、通关文牒（含故事墙）与在地解码器。选一处站点，读它的故事，盖通关章，带走属于自己的通关文牒。',
+      splashTag:'时间折叠', splashPos:'丝路的隐藏层',
       splashRiddle:'山，记得路遗忘的一切',
-      splashMore:'关于 · 更多', splashLess:'收起',
+      splashMore:'关于', splashLess:'收起',
       heroMore:'展开全文', heroLess:'收起',
       wallKicker:'众包故事',
-      wallDeck:'来自真实旅人的真实故事——你的文字，将汇入当代丝路的公共叙事。',
+      wallDeck:'来自旅人的真实故事——你的文字，将汇入当代丝路的公共叙事。',
       wallByline:'编辑部 · 来自路上的投稿',
       featuredLabel:'编辑精选', contribLabel:'读者投稿',
       cTitlePh:'给你的故事起个标题', cAuthorPh:'你的名字', cOriginPh:'你来自哪里', cBodyPh:'写下你的故事——丝路上的一个人、一处地方、一个瞬间……',
@@ -9231,17 +9230,17 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
       shareCopyBtn:'复制文案', shareDlBtn:'保存分享卡',
       shareCopied:'文案已复制——把它传下去',
       storyShareKicker:'丝路故事 · 张掖层叠',
-      brandSeal:'张掖', brandName:'张掖层叠', pageTitle:'张掖层叠 · 河西走廊互动纪行', buildTag:'v49 · 版本 2026-12-02 · 外部模型版',
+      brandSeal:'张掖', brandName:'张掖层叠', pageTitle:'张掖层叠 · 河西走廊互动纪行',
       logSeal:'通', sealInk0:'山河', sealInk1:'市井', sealInk2:'行记',
       foodSticker:'给你的附近贴一张', foodStickerTip:'可选：上传一张你眼前的小事',
       sliceCn0:'一亿多年的岩层', sliceCn1:'丝路的交汇处', sliceCn2:'此刻的张掖',
       sliceVert0:'一亿多年', sliceVert1:'二千年', sliceVert2:'此刻',
       pgSeal0:'壹', pgSeal1:'贰', pgSeal2:'叁',
-      story3d:'查看景点卡', viewSite:'查看 · $1', profileSection:'时间剖面',
-      view3dKicker:'景点卡', view3dHint:'浏览地貌 · 年代 · 人文',
+      story3d:'查看情报卡', viewSite:'查看 · $1', profileSection:'时间剖面',
+      view3dKicker:'情报卡', view3dHint:'浏览地貌 · 年代 · 人文',
       close3d:'关闭', close3dAria:'关闭立体模型', fold3dAria:'展开或收起说明',
-      expand3d:'展开全文', collapse3d:'收起全文', mode3d:'景点卡', mode3dFlat:'景点卡', mode3dLoading:'打开中…', mode3dFail:'卡片不可用',
-      intel3d:'查看景点卡', intelMeta:'张掖 · 河西走廊',
+      expand3d:'展开全文', collapse3d:'收起全文', mode3d:'情报卡', mode3dFlat:'情报卡', mode3dLoading:'打开中…', mode3dFail:'卡片不可用',
+      intel3d:'查看情报卡', intelMeta:'张掖 · 河西走廊',
       langEnLabel:'英文', langZhLabel:'中文', legend:'图例',
       passportPage:'文牒页', gateNo:'第 $1 关', ticketNo:'编号 $1', specimen:'标本卡', specScale:'1.7 米', north:'北', illInscriptionDanxia:'丹霞 · 时间的层理', illInscriptionBinggou:'冰沟丹霞 · 雪后石宫', illInscriptionPingshanhu:'平山湖 · 一线天', illInscriptionWaixinggu:'外星谷 · 天然石窗', illInscriptionBaers:'巴尔斯 · 雪线之上', illInscriptionDafo:'大佛寺 · 山门卧佛', illInscriptionMati:'马蹄寺 · 凿崖为寺', illInscriptionZhenyuan:'镇远楼 · 明代鼓楼', illInscriptionShanxi:'山西会馆 · 晋商遗韵', illInscriptionLuotuo:'骆驼城 · 汉唐残垣', illInscriptionHeishuiguo:'黑水国 · 夯土残垣', illInscriptionShandan:'山丹军马场 · 祁连牧歌', illInscriptionYanzhi:'焉支山 · 胭脂绿谷', illInscriptionHeihe:'黑河弱水 · 芦苇栈道', noteGeo:'地貌', noteEra:'年代', noteHuman:'人文',
       docentStart:'听关吏讲解', docentKicker:'关吏讲解 · 三问', docentPlay:'暂停', docentResume:'继续', docentPrev:'上一问', docentNext:'下一问', docentExit:'退出', docentEmpty:'此处暂无讲解。',
@@ -9552,7 +9551,7 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
      far:{zh:'面食沿河西走廊东西往来，成了丝路日常的底座',en:'Noodles travelled both ways along the Hexi Corridor — the everyday base of the Silk Road'},
      rebuild:{zh:'一碗面，把元代的厨房和今天的张掖摆在了一起。',en:`One bowl sets a Yuan kitchen beside today's Zhangye.`},
      desc:{zh:`张掖特色面食。面条切成菱形，当地人称"鸡肠子"——这个切法，从元代起就没有怎么变过。`,en:`A Zhangye specialty. The noodles are cut into diamonds — locals call them "chicken intestines", a cut unchanged since the Yuan Dynasty.`}},
-    {sign:'大佛寺', signEn:'Giant Buddha Temple', title:{zh:'西夏大佛寺',en:'Giant Buddha Temple'},
+    {sign:'大佛寺', signEn:'Giant Buddha Temple', title:{zh:'大佛寺',en:'Giant Buddha Temple'},
      near:{zh:'34.5 米木胎泥塑卧佛',en:'A 34.5-metre reclining Buddha, clay over wood'},
      from:{zh:'始建于西夏永安元年（1098）',en:'Founded in 1098 under the Western Xia'},
      far:{zh:'丝路不只运货，也把信仰与造像传统一路带来',en:'The Silk Road carried beliefs and image-making, not just goods'},
@@ -9674,6 +9673,8 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
     const m = document.getElementById('splashMore'), b = document.getElementById('splashMoreBtn');
     if(!m || !b) return;
     const open = m.classList.toggle('open');
+    const sp = document.getElementById('splash');
+    if(sp) sp.classList.toggle('more-open', open);
     b.setAttribute('aria-expanded', open);
     b.textContent = I18N[lang][open ? 'splashLess' : 'splashMore'];
   }
@@ -9740,8 +9741,8 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
     card.innerHTML = `
       <h5>${esc(I18N[lang].todayTitle||'今日张掖 · TODAY')}</h5>
       <div class="tc-row"><b>${esc(I18N[lang].todayMorning||'晨 8:00')}</b><span>${esc(I18N[lang].todayMorningD||'甘州牌楼光影、豆浆热气')}</span></div>
-      <div class="tc-row"><b>${esc(I18N[lang].todayNoon||'午 12:00')}</b><span>${esc(I18N[lang].todayNoonD||'甘州市场、臊面与炒炮')}</span></div>
-      <div class="tc-row"><b>${esc(I18N[lang].todayNight||'夜 19:00')}</b><span>${esc(I18N[lang].todayNightD||'碱滩灯阵、湿地晚风')}</span></div>
+      <div class="tc-row"><b>${esc(I18N[lang].todayNoon||'午 12:00')}</b><span>${esc(I18N[lang].todayNoonD||'甘州市场、臊子面与炒炮')}</span></div>
+      <div class="tc-row"><b>${esc(I18N[lang].todayNight||'夜 19:00')}</b><span>${esc(I18N[lang].todayNightD||'九曲黄河灯阵、湿地晚风')}</span></div>
       <div class="tc-route"><em>${esc(I18N[lang].todayRouteL||'推荐动线')}</em> ${esc(I18N[lang].todayRoute||'牌楼 → 大佛寺 → 甘州市场 → 湿地公园')}</div>`;
   }
   // 探索路线：按主题高亮站点图钉 + 显示打卡进度（丝路古道=地貌/古迹；城市漫步=生活点）
@@ -9798,7 +9799,7 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
         return `<button type="button" class="ia-chip ${iaRoute === id ? 'on' : ''} ${done === r.stops.length ? 'done' : ''}" data-route="${id}">${esc(iaText(r.host))} · ${esc(iaText(r.title))} ${done}/${r.stops.length}</button>`;
       }).join('');
       panel.innerHTML = `<div class="ia-row"><span class="ia-label">${lang === 'zh' ? '人物路线' : 'STORY ROUTES'}</span><button type="button" class="ia-chip ${!iaRoute ? 'on' : ''}" data-route="">${lang === 'zh' ? '全部' : 'All'}</button>${chips}</div>
-        <div class="ia-note">${lang === 'zh' ? '沿人物线索跨层串联景点；集齐节点可在通关文牒解锁关防。' : 'Follow story hosts across layers; complete all stops to unlock a route seal.'}</div>`;
+        <div class="ia-note">${lang === 'zh' ? '沿人物线索跨层串联站点；集齐节点可在通关文牒解锁关防。' : 'Follow story hosts across layers; complete all stops to unlock a route seal.'}</div>`;
       panel.querySelectorAll('[data-route]').forEach(b => { b.onclick = () => { iaRoute = b.dataset.route; renderIA(); }; });
     }
     applyIAFilter();
@@ -10318,6 +10319,7 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
   }
   // P4 · 动线简化：启动页任意轻触即跳过三幕动画直达入口（保留仪式感，去掉强制等待）
   document.getElementById('splash').addEventListener('click', e => {
+    if(e.target.closest('.splash-more-btn') || e.target.closest('.splash-more')) return;
     if(!e.target.closest('.enter')) enter(e);
   });
 
@@ -12879,13 +12881,13 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
         ? (lang === 'zh' ? '行旅已成' : 'JOURNEY COMPLETE')
         : (lang === 'zh' ? '行旅中' : 'IN JOURNEY');
     const ctaText = stateKey === 'unsealed'
-      ? (lang === 'zh' ? '去时间轴点亮第一站' : 'Reveal your first stop')
+      ? (lang === 'zh' ? '去时间切片点亮第一站' : 'Reveal your first stop')
       : stateKey === 'complete'
         ? (lang === 'zh' ? '生成分享报告' : 'Generate report')
         : (lang === 'zh' ? '继续收集' : 'Keep exploring');
     const ctaAction = stateKey === 'complete' ? 'saveAndOpenRouteReport()' : "show('timeline')";
     let focus;
-    if(!c.length) focus = lang === 'zh' ? '第一枚印还在等你。去时间轴点亮任意景点。' : 'Your first seal is waiting. Reveal any site on the timeline.';
+    if(!c.length) focus = lang === 'zh' ? '第一枚印还在等你。去时间切片点亮任意站点。' : 'Your first seal is waiting. Reveal any site on the Time Slice map.';
     else if(complete) focus = lang === 'zh' ? '四条关防已集齐，可以生成你的行旅报告。' : 'All route seals collected. Generate your travel report.';
     else {
       const near = routeStats.filter(x => x.done > 0 && x.done < x.r.stops.length).sort((a,b) => (b.done/b.r.stops.length)-(a.done/a.r.stops.length))[0];
@@ -13006,8 +13008,8 @@ body[data-quest="1"] .scroll-hint,body[data-quest="2"] .scroll-hint{opacity:0;po
     const pts = routeStops(), thought = loadRouteThought();
     const title = lang === 'zh' ? '我的路线' : 'MY ROUTE';
     if(!pts.length) return `<div class="route-report"><div class="rr-head"><b>${title}</b><span>${lang === 'zh' ? '尚未开始' : 'Not started'}</span></div>
-      <p class="rr-empty">${lang === 'zh' ? '还没有盖章。去时间轴点亮第一处景点，路线会自己长出来。' : 'No seals yet. Reveal a site on the timeline to grow your route.'}</p>
-      <button type="button" class="rr-empty-cta" onclick="show('timeline')">${lang === 'zh' ? '回到时间轴' : 'Back to timeline'}</button></div>`;
+      <p class="rr-empty">${lang === 'zh' ? '还没有盖章。去时间切片点亮第一处站点，路线会自己长出来。' : 'No seals yet. Reveal a site on the Time Slice map to grow your route.'}</p>
+      <button type="button" class="rr-empty-cta" onclick="show('timeline')">${lang === 'zh' ? '回到时间切片' : 'Back to Time Slice'}</button></div>`;
     const d = pts.map((p,i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
     const dots = pts.map(p => `<circle class="rr-dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" style="animation-delay:${p.delay}s"></circle>`).join('');
     const revisit = lang === 'zh' ? '回看 ' : 'Revisit ';
